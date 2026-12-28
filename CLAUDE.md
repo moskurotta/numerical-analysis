@@ -7,7 +7,7 @@ Go library (`package numericalanalysis`, module `github.com/Russia9/numerical-an
 | File | Contents |
 |------|----------|
 | `common.go` | Shared types: `Point2D`, `Point3D`, `Func1D`, `Func2D`, `FuncND`; sentinel errors: `ErrNoSolution`, `ErrWrongInput`, `ErrSingularMatrix`, `ErrDidNotConverge` |
-| `matrix.go` | `Matrix` type (`[][]float64`); `Norm`, `IdentityMatrix`, `Column`, `Equal`, `Add`, `Transpose`, `Det` (recursive cofactor), `Mul`, `MulNumber`, `Inverse` (adjugate/det) |
+| `matrix.go` | `Matrix` type (`[][]float64`); `Norm`, `Dot`, `Cross` (3D), `IdentityMatrix`, `Column`, `Equal`, `Add`, `Transpose`, `Det` (recursive cofactor), `Mul`, `MulNumber`, `Inverse` (adjugate/det) |
 | `sle.go` | `Cramer` — linear system solver via Cramer's rule |
 | `bisection.go` | `BisectionExtremum` (finds min/max of 1D function), `BisectionValue` (finds x where f(x)=value) |
 | `newton.go` | `DampedNewtonExtremum` (multivariable minimisation, Hessian + Levenberg–Marquardt-style backtracking); `SENewton` (Newton for nonlinear systems) |

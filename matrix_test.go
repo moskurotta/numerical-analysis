@@ -1,6 +1,7 @@
 package numericalanalysis_test
 
 import (
+	"slices"
 	"testing"
 
 	numericalanalysis "github.com/Russia9/numerical-analysis"
@@ -338,4 +339,55 @@ func TestMatrix_Inverse(t *testing.T) {
 			t.Errorf("result = %v, want %v", result, expected)
 		}
 	})
+}
+
+func TestDot(t *testing.T) {
+	tests := []struct {
+		name string
+		a, b []float64
+		want float64
+		err  error
+	}{
+		{"general", []float64{1, 2, 3}, []float64{4, -5, 6}, 12, nil},
+		{"orthogonal", []float64{1, 0}, []float64{0, 1}, 0, nil},
+		{"first shorter", []float64{1, 2}, []float64{1, 2, 3}, 0, numericalanalysis.ErrWrongInput},
+		{"second shorter", []float64{1, 2, 3}, []float64{1, 2}, 0, numericalanalysis.ErrWrongInput},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := numericalanalysis.Dot(tt.a, tt.b)
+			if err != tt.err {
+				t.Fatalf("err = %v, want %v", err, tt.err)
+			}
+			if got != tt.want {
+				t.Errorf("got %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestCross(t *testing.T) {
+	tests := []struct {
+		name string
+		a, b []float64
+		want []float64
+		err  error
+	}{
+		{"general", []float64{1, 2, 3}, []float64{4, 5, 6}, []float64{-3, 6, -3}, nil},
+		{"reversed operands flip sign", []float64{4, 5, 6}, []float64{1, 2, 3}, []float64{3, -6, 3}, nil},
+		{"parallel", []float64{1, 2, 3}, []float64{2, 4, 6}, []float64{0, 0, 0}, nil},
+		{"first not 3D", []float64{1, 2}, []float64{1, 2, 3}, nil, numericalanalysis.ErrWrongInput},
+		{"second not 3D", []float64{1, 2, 3}, []float64{1, 2, 3, 4}, nil, numericalanalysis.ErrWrongInput},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := numericalanalysis.Cross(tt.a, tt.b)
+			if err != tt.err {
+				t.Fatalf("err = %v, want %v", err, tt.err)
+			}
+			if !slices.Equal(got, tt.want) {
+				t.Errorf("got %v, want %v", got, tt.want)
+			}
+		})
+	}
 }

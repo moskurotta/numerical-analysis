@@ -146,6 +146,26 @@ func (m Matrix) MulNumber(a float64) Matrix {
 	return result
 }
 
+// Dot returns the dot product of two vectors of equal length.
+func Dot(a, b []float64) (float64, error) {
+	if len(a) != len(b) {
+		return 0, ErrWrongInput
+	}
+	return dot(a, b), nil
+}
+
+// Cross returns the cross product of two 3D vectors.
+func Cross(a, b []float64) ([]float64, error) {
+	if len(a) != 3 || len(b) != 3 {
+		return nil, ErrWrongInput
+	}
+	return []float64{
+		a[1]*b[2] - a[2]*b[1],
+		a[2]*b[0] - a[0]*b[2],
+		a[0]*b[1] - a[1]*b[0],
+	}, nil
+}
+
 // --- unexported vector helpers ---
 
 func dot(a, b []float64) float64 {
